@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TravelX</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- css file -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <!-- logo - go back to main page -->
+      <a href="#home" class="logo">TravelX</a>
+
+      <!-- header menu -->
+      <nav class="nav" id="nav">
+        <ul>
+          <li><a href="#home">მთავარი</a></li>
+          <li><a href="#destinations">მიმართულებები</a></li>
+          <li><a href="#features">სერვისები</a></li>
+          <li><a href="#signup">რეგისტრაცია</a></li>
+        </ul>
+      </nav>
+
+      <!-- burger - visible only if <768 -->
+      <button class="burger" id="burger" aria-label="მენიუ">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+
+  <main>
+
+    <section class="hero" id="home">
+      <div class="container">
+        <h1>აღმოაჩინე <span>მსოფლიო</span></h1>
+        <p>სამოგზაურო მიმართულებები რეალური ამინდით ერთ ადგილას.</p>
+        <a href="#signup" class="btn">დაიწყე</a>
+      </div>
+    </section>
+
+
+    <!-- destinations -->
+    <section class="section" id="destinations">
+      <div class="container">
+        <h2>პოპულარული მიმართულებები</h2>
+        <p class="lead">ამინდი იტვირთება Open-Meteo-დან</p>
+        <!-- carielia, chaismeba JS-it -->
+        <div class="cards" id="cards"></div>
+      </div>
+    </section>
+
+
+    <!-- services -->
+    <section class="section features" id="features">
+      <div class="container">
+        <h2>ჩვენი სერვისები</h2>
+        <div class="features__grid">
+          <article class="feature">
+            <div class="feature__icon">🗺️</div>
+            <h3>მარშრუტები</h3>
+            <p>გააზრებული მარშრუტები ყველა გემოვნებისთვის.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__icon">🛡️</div>
+            <h3>დაცული დაჯავშნა</h3>
+            <p>თანხის დაბრუნება გარანტირებულია.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__icon">💬</div>
+            <h3>24/7 მხარდაჭერა</h3>
+            <p>ხელმისაწვდომი დღე და ღამე.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- registration -->
+    <section class="section signup" id="signup">
+      <div class="container">
+        <h2>შექმენი ანგარიში</h2>
+
+        <!-- novalidate — vushlit browsers auto shemowmebas -->
+        <form class="form" id="signupForm" novalidate>
+
+          <!-- name -->
+          <div class="form__group">
+            <label for="fullname">სახელი</label>
+            <input type="text" id="fullname" placeholder="შეიყვანეთ სახელი" />
+            <!-- error if empty or incorrect -->
+            <small class="form__error" id="errFullname"></small>
+          </div>
+
+          <!-- mail -->
+          <div class="form__group">
+            <label for="email">ელ-ფოსტა</label>
+            <input type="email" id="email" placeholder="მაგალითად: abc@mail.com" />
+            <small class="form__error" id="errEmail"></small>
+          </div>
+
+          <!-- paswword + visible/notvisibile  -->
+          <div class="form__group">
+            <label for="password">პაროლი</label>
+            <div class="form__password">
+              <input type="password" id="password" placeholder="მინ. 8 სიმბოლო (მინ. 1 Uppercase, 1 ციფრი)" />
+              <!-- type="button" — რომ ფორმა არ გაიგზავნოს ღილაკზე დაჭერით -->
+              <button type="button" id="togglePassword">👁️</button>
+            </div>
+            <small class="form__error" id="errPassword"></small>
+          </div>
+
+          <!-- registratrion button -->
+          <button type="submit" class="btn btn--regist">რეგისტრაცია</button>
+          <!-- verification, hidden  -->
+          <p class="form__success" id="formSuccess" hidden>ვერიფიკაციის კოდი გამოგზავნილია!</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>📞 +995 322 67 21 69 &nbsp; ✉️ contact@travelx.ge</p>
+      <p>© 2026 TravelX. ყველა უფლება დაცულია.</p>
+    </div>
+  </footer>
+
+
+  <!-- arrow to go up -->
+  <button class="to-top" id="toTop">↑</button>
+
+
+  <!-- cookie banner, saving in localstorage -->
+  <div class="cookie" id="cookie" hidden>
+    <p>🍪 ვიყენებთ Cookie-ს უკეთესი გამოცდილებისთვის 🍪</p>
+    <button class="btn btn--cookie" id="cookieReject" type="button">უარი</button>
+    <button class="btn btn--cookie" id="cookieAccept" type="button">თანხმობა</button>
+  </div>
+
+
+
+  <!-- js file -->
+  <script src="js/main.js"></script>
+</body>
+</html>
